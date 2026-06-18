@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --bg:#0a192f;
+    --card:#112240;
+    --green:#64ffda;
+    --white:#e6f1ff;
+    --gray:#8892b0;
+}
+
+body{
+    background:var(--bg);
+    color:var(--white);
+}
+
+/* HEADER */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(10,25,47,.95);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:var(--green);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:var(--white);
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:var(--green);
+}
+
+/* HOME */
+#home{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 10%;
+}
+
+.home-content h3{
+    color:var(--green);
+    margin-bottom:10px;
+}
+
+.home-content h1{
+    font-size:60px;
+}
+
+.home-content h2{
+    color:var(--gray);
+    margin:10px 0;
+}
+
+.home-content p{
+    max-width:700px;
+    margin:auto;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 30px;
+    border:2px solid var(--green);
+    color:var(--green);
+    text-decoration:none;
+    border-radius:5px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:var(--green);
+    color:var(--bg);
+}
+
+/* SECTIONS */
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    font-size:38px;
+    color:var(--green);
+}
+
+/* ABOUT */
+.about-container{
+    display:grid;
+    grid-template-columns:1fr 2fr;
+    gap:40px;
+    align-items:center;
+}
+
+.profile{
+    width:100%;
+    height:350px;
+    background:var(--card);
+    border:2px solid var(--green);
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:120px;
+}
+
+.profile img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.about-text{
+    line-height:1.9;
+}
+
+/* EDUCATION */
+.education-card{
+    background:var(--card);
+    padding:30px;
+    border-left:5px solid var(--green);
+    border-radius:10px;
+}
+
+/* SKILLS */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.skill-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 20px rgba(100,255,218,.3);
+}
+
+.skill-card h3{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.skill-card ul{
+    list-style:none;
+}
+
+.skill-card ul li{
+    margin:10px 0;
+}
+
+/* SKILL CARD */
+.skill-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.skill-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 20px rgba(100,255,218,.3);
+}
+
+.skill-card h3{
+    color:var(--green);
+    margin-bottom:20px;
+}
+
+/* SKILL ITEM */
+.skill{
+    margin-bottom:18px;
+}
+
+.skill span{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+/* SKILL BAR */
+.bar{
+    width:100%;
+    height:10px;
+    background:#1c355e;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    background:linear-gradient(90deg,var(--green),#2fffbe);
+    border-radius:20px;
+    box-shadow:0 0 10px rgba(100,255,218,.6);
+}
+
+/* EDUCATION TIMELINE */
+.timeline{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:20px;
+    top:0;
+    width:3px;
+    height:100%;
+    background:var(--green);
+}
+
+.timeline-item{
+    position:relative;
+    padding-left:60px;
+    margin-bottom:40px;
+}
+
+.timeline-dot{
+    position:absolute;
+    left:10px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 15px var(--green);
+}
+
+.education-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    border-left:4px solid var(--green);
+    transition:.3s;
+}
+
+.education-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px rgba(100,255,218,.3);
+}
+
+.education-card h3{
+    color:var(--green);
+    margin-bottom:8px;
+}
+
+.education-card h4{
+    color:var(--white);
+    margin-bottom:5px;
+}
+
+.education-card span{
+    color:var(--gray);
+    font-size:14px;
+    display:block;
+    margin-bottom:10px;
+}
+
+.education-card p{
+    color:var(--gray);
+    line-height:1.7;
+}
+
+/* PROJECTS */
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 20px rgba(100,255,218,.3);
+}
+
+.project-card h3{
+    color:var(--green);
+    margin-bottom:10px;
+}
+
+.project-card p{
+    color:var(--gray);
+}
+
+/* PROJECT IMAGE */
+.project-image{
+    height:180px;
+    background:linear-gradient(135deg,#0f2747,#112240);
+    border-radius:12px;
+    margin-bottom:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:60px;
+    border:1px solid rgba(100,255,218,.3);
+}
+
+/* PROJECT TAGS */
+.project-tags{
+    margin-top:15px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.project-tags span{
+    background:rgba(100,255,218,.1);
+    color:var(--green);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+/* PROJECT BUTTON */
+.project-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    border:2px solid var(--green);
+    color:var(--green);
+    text-decoration:none;
+    border-radius:6px;
+    transition:.3s;
+}
+
+.project-btn:hover{
+    background:var(--green);
+    color:var(--bg);
+}
+
+/* ENHANCED CARD */
+.project-card{
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    transition:.4s;
+    overflow:hidden;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(100,255,218,.3);
+}
+
+/* CONTACT */
+.contact-container{
+    text-align:center;
+}
+
+.social-links{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.social-links a{
+    text-decoration:none;
+    color:var(--white);
+    border:2px solid var(--green);
+    padding:12px 25px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.social-links a:hover{
+    background:var(--green);
+    color:var(--bg);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#081423;
+    color:var(--gray);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        margin-top:15px;
+    }
+
+    .home-content h1{
+        font-size:40px;
+    }
+
+    .about-container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">Portfolio</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+<div class="home-content">
+<h3>Hello, I'm</h3>
+<h1>John Paul Cajoles</h1>
+<h2>BS Information Technology Student</h2>
+
+<p>
+Passionate about Visual Graphics Design, Frontend Development,
+Backend Development, and Programming. I enjoy building modern
+websites, creating creative designs, and developing useful
+software solutions.
+</p>
+
+<a href="#about" class="btn">Learn More</a>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2 class="section-title">About Me</h2>
+
+<div class="about-container">
+
+<div class="profile">
+    <img src="Paul Guaapo.jpg" alt="Profile Picture">
+</div>
+
+<div class="about-text">
+<p>
+I am a Bachelor of Science in Information Technology student who
+loves technology and creativity. I enjoy learning new skills,
+creating digital designs, and developing websites that are both
+beautiful and functional.
+</p>
+
+<br>
+
+<p>
+My interests include Visual Graphics Design, Frontend Development,
+Backend Development, and Programming. My goal is to become a
+professional IT developer and continue improving my technical
+skills through real-world projects and experiences.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="section-title">Education</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="education-card">
+                <h3>Bachelor of Science in Information Technology</h3>
+                <h4>Agusan del Sur State University (ADSSU)</h4>
+                <span>2025 - Present</span>
+                <p>
+                    Currently pursuing a degree in Information Technology,
+                    focusing on Web Development, Programming, Database
+                    Management, and Software Development.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="education-card">
+                <h3>Senior High School</h3>
+                <h4>Datu Lipus Makapandong National High School (DLMNHS)</h4>
+                <span>2023 - 2025</span>
+                <p>
+                    Completed Senior High School with a focus on technology,
+                    computer applications, and digital literacy.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="education-card">
+                <h3>Junior High School</h3>
+                <h4>Datu Lipus Makapandong National High School (DLMNHS)</h4>
+                <span>2019 - 2023</span>
+                <p>
+                    Developed foundational knowledge in mathematics,
+                    science, communication, and information technology.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+
+        <!-- Visual Graphics Design -->
+        <div class="skill-card">
+            <h3>🎨 Visual Graphics Design</h3>
+
+            <div class="skill">
+                <span>Adobe Photoshop</span>
+                <div class="bar"><div class="progress" style="width:90%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>Logo Design</span>
+                <div class="bar"><div class="progress" style="width:85%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>Poster Design</span>
+                <div class="bar"><div class="progress" style="width:88%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>UI/UX Design</span>
+                <div class="bar"><div class="progress" style="width:80%"></div></div>
+            </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="skill-card">
+            <h3>💻 Frontend Development</h3>
+
+            <div class="skill">
+                <span>HTML5</span>
+                <div class="bar"><div class="progress" style="width:95%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>CSS3</span>
+                <div class="bar"><div class="progress" style="width:90%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>JavaScript</span>
+                <div class="bar"><div class="progress" style="width:75%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>Responsive Design</span>
+                <div class="bar"><div class="progress" style="width:85%"></div></div>
+            </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="skill-card">
+            <h3>🗄️ Backend Development</h3>
+
+            <div class="skill">
+                <span>PHP</span>
+                <div class="bar"><div class="progress" style="width:75%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>MySQL</span>
+                <div class="bar"><div class="progress" style="width:80%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>Database Design</span>
+                <div class="bar"><div class="progress" style="width:78%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>CRUD Operations</span>
+                <div class="bar"><div class="progress" style="width:82%"></div></div>
+            </div>
+        </div>
+
+        <!-- Programming -->
+        <div class="skill-card">
+            <h3>☕ Programming</h3>
+
+            <div class="skill">
+                <span>Java</span>
+                <div class="bar"><div class="progress" style="width:88%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>Python</span>
+                <div class="bar"><div class="progress" style="width:70%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>C#</span>
+                <div class="bar"><div class="progress" style="width:65%"></div></div>
+            </div>
+
+            <div class="skill">
+                <span>Problem Solving</span>
+                <div class="bar"><div class="progress" style="width:85%"></div></div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <div class="project-image">
+                🎨
+            </div>
+
+            <h3>Visual Graphics Design</h3>
+
+            <p>
+                Designed creative logos, posters, social media graphics,
+                and UI/UX mockups using Adobe Photoshop.
+            </p>
+
+            <div class="project-tags">
+                <span>Photoshop</span>
+                <span>UI/UX</span>
+                <span>Branding</span>
+            </div>
+
+            <a href="Visual Graphics Design/" class="project-btn">View Project</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">
+                💻
+            </div>
+
+            <h3>Frontend Development</h3>
+
+            <p>
+                Created responsive websites and interactive interfaces
+                using HTML, CSS, and JavaScript.
+            </p>
+
+            <div class="project-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+            <a href="#" class="project-btn">View Project</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">
+                🗄️
+            </div>
+
+            <h3>Backend Development</h3>
+
+            <p>
+                Developed database-driven applications with PHP and MySQL,
+                including login systems and CRUD operations.
+            </p>
+
+            <div class="project-tags">
+                <span>PHP</span>
+                <span>MySQL</span>
+                <span>Database</span>
+            </div>
+
+            <a href="#" class="project-btn">View Project</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">
+                ☕
+            </div>
+
+            <h3>Programming</h3>
+
+            <p>
+                Built Java applications such as file handling systems,
+                calculators, and management systems.
+            </p>
+
+            <div class="project-tags">
+                <span>Java</span>
+                <span>OOP</span>
+                <span>File Handling</span>
+            </div>
+
+            <a href="#" class="project-btn">View Project</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2 class="section-title">Contact Me</h2>
+
+<div class="contact-container">
+
+<p>Let's connect through my social media accounts.</p>
+
+<div class="social-links">
+
+            <a href="https://www.facebook.com/share/18gJRPfNyf/" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com/paulynomial14?igsh=MTQwMm9wZHFvc25xNA==" target="_blank">Instagram</a>
+            <a href="https://vt.tiktok.com/ZSQnHMmoP/" target="_blank">TikTok</a>
+            <a href="https://github.com/cajolespauljan-tech" target="_blank">GitHub</a>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Student Portfolio | John Paul Cajoles</p>
+</footer>
+
+<script>
+// Smooth Active Navigation
+const links = document.querySelectorAll("nav a");
+
+links.forEach(link=>{
+    link.addEventListener("click",()=>{
+        links.forEach(l=>l.style.color="#e6f1ff");
+        link.style.color="#64ffda";
+    });
+});
+
+// Fade Animation
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.style.opacity="1";
+            entry.target.style.transform="translateY(0)";
+        }
+    });
+});
+
+document.querySelectorAll("section").forEach(section=>{
+    section.style.opacity="0";
+    section.style.transform="translateY(40px)";
+    section.style.transition="1s";
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
